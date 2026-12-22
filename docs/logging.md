@@ -13,7 +13,7 @@ In production, the `cv-domain-service` and `cv-bff-node` containers' stdout and 
 
 - The driver runs in non-blocking mode with a 4 MB buffer, so an app never stalls on logging. During a long CloudWatch outage the **newest** lines are dropped, and if the IAM grant were missing nothing would arrive at all. `docker logs` on the host keeps working either way.
 - The domain service's events are split on its ISO timestamps, so a Java stack trace stays one event.
-- MySQL's logs stay on the host. The CI host's doorbell and reaper Lambdas log to their own groups.
+- MySQL's logs stay on the host.
 
 Read them with:
 
